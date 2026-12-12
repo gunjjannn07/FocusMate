@@ -227,18 +227,39 @@
         timerDeadline = null;
     }
 
+    function requestTimerNotifications() {
+        if (!('Notification' in window) || Notification.permission !== 'default') return;
+        Notification.requestPermission().catch(() => {
+            // The timer still works if this browser does not allow notifications.
+        });
+    }
+
+    function notifyTimerFinished() {
+        const focusFinished = timerMode === 'focus';
+        const title = focusFinished ? 'FocusMate: Focus session complete' : 'FocusMate: Break is over';
+        const body = focusFinished
+            ? 'Great work! Your focus session is finished. Time for a break.'
+            : 'Your break is finished. When you are ready, start another focus session.';
+
+        timerMessage.textContent = body;
+        if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification(title, { body, tag: 'focusmate-timer' });
+        }
+    }
+
     function tickTimer() {
         timerRemaining = Math.max(0, Math.ceil((timerDeadline - Date.now()) / 1000));
         paintTimer();
         if (timerRemaining === 0) {
             stopTimer();
-            timerMessage.textContent = 'Session complete. Take a moment to celebrate!';
+            notifyTimerFinished();
             document.getElementById('start-timer').textContent = 'Start again';
         }
     }
 
     function startTimer() {
         if (timerInterval !== null) return;
+        requestTimerNotifications();
         if (timerRemaining === 0) timerRemaining = timerDuration;
         timerDeadline = Date.now() + timerRemaining * 1000;
         timerMessage.textContent = 'You are doing great. Keep going.';
