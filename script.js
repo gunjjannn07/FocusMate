@@ -237,29 +237,53 @@
 
     function notifyTimerFinished() {
         const focusFinished = timerMode === 'focus';
-        const title = focusFinished ? 'FocusMate: Focus time is up' : 'FocusMate: Break time is up';
+        const title = focusFinished ? 'Focus time is up' : 'Break time is over';
         const body = focusFinished
             ? 'Focus time is up! Nice work. Take a short break, then come back refreshed.'
             : 'Break time is up. Take a breath and get back to work—you have got this!';
 
         timerMessage.textContent = body;
-        let reminder = document.getElementById('timer-reminder');
-        if (!reminder) {
-            reminder = document.createElement('div');
-            reminder.id = 'timer-reminder';
-            reminder.setAttribute('role', 'alert');
-            Object.assign(reminder.style, {
-                position: 'fixed', top: '20px', right: '20px', zIndex: '9999',
-                maxWidth: 'min(380px, calc(100vw - 40px))', padding: '16px 20px',
-                borderRadius: '12px', background: '#29243d', color: '#ffffff',
-                boxShadow: '0 10px 30px rgba(42, 34, 64, 0.25)',
-                font: '600 14px/1.5 DM Sans, sans-serif'
-            });
-            document.body.append(reminder);
+        const oldReminder = document.getElementById('timer-reminder');
+        if (oldReminder) {
+            window.clearTimeout(oldReminder.dismissTimer);
+            oldReminder.remove();
         }
-        reminder.textContent = `${title}. ${body}`;
-        window.clearTimeout(reminder.dismissTimer);
-        reminder.dismissTimer = window.setTimeout(() => reminder.remove(), 10000);
+
+        const reminder = document.createElement('aside');
+        reminder.id = 'timer-reminder';
+        reminder.className = `timer-reminder ${focusFinished ? 'focus-finished' : 'break-finished'}`;
+        reminder.setAttribute('role', 'status');
+        reminder.setAttribute('aria-live', 'polite');
+
+        const icon = document.createElement('span');
+        icon.className = 'timer-reminder-icon';
+        icon.textContent = focusFinished ? '✦' : '☕';
+        icon.setAttribute('aria-hidden', 'true');
+
+        const content = document.createElement('div');
+        content.className = 'timer-reminder-content';
+        const label = document.createElement('span');
+        label.className = 'timer-reminder-label';
+        label.textContent = 'FOCUSMATE · A GENTLE REMINDER';
+        const heading = document.createElement('h2');
+        heading.textContent = title;
+        const reminderText = document.createElement('p');
+        reminderText.textContent = body;
+        content.append(label, heading, reminderText);
+
+        const closeButton = document.createElement('button');
+        closeButton.type = 'button';
+        closeButton.className = 'timer-reminder-close';
+        closeButton.setAttribute('aria-label', 'Dismiss reminder');
+        closeButton.textContent = '×';
+        closeButton.addEventListener('click', () => reminder.remove());
+
+        reminder.append(icon, content, closeButton);
+        document.body.append(reminder);
+        reminder.dismissTimer = window.setTimeout(() => {
+            reminder.classList.add('timer-reminder-leaving');
+            window.setTimeout(() => reminder.remove(), 300);
+        }, 12000);
 
         if ('Notification' in window && Notification.permission === 'granted') {
             try {

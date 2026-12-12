@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap');
 
 /* =========================
@@ -37,9 +38,7 @@ body {
     color: var(--text);
 }
 
-button,
-input,
-select {
+button, input, select {
     font: inherit;
 }
 
@@ -1176,3 +1175,123 @@ button {
         padding: 9px 11px;
     }
 }
+
+/* Timer completion reminder */
+.timer-reminder {
+    position: fixed;
+    top: 22px;
+    right: 22px;
+    z-index: 9999;
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 28px;
+    align-items: start;
+    gap: 14px;
+    width: min(430px, calc(100vw - 32px));
+    padding: 19px 17px;
+    border: 1px solid #ffffff;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #fff 0%, #f7f1ff 55%, #f9edf2 100%);
+    color: var(--text);
+    box-shadow: 0 18px 55px rgba(42, 34, 64, 0.2);
+    animation: reminderEnter 0.45s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.timer-reminder.break-finished {
+    background: linear-gradient(135deg, #fff 0%, #f2f8f1 55%, #f7f1ff 100%);
+}
+
+.timer-reminder-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #8065bd, #b69be5);
+    color: white;
+    font-size: 23px;
+    box-shadow: 0 7px 16px #8065bd40;
+}
+
+.break-finished .timer-reminder-icon {
+    background: linear-gradient(135deg, #79a783, #b1cdb1);
+    box-shadow: 0 7px 16px #79a78340;
+}
+
+.timer-reminder-content {
+    min-width: 0;
+}
+
+.timer-reminder-label {
+    display: block;
+    margin: 2px 0 5px;
+    color: var(--purple-dark);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.25px;
+}
+
+.break-finished .timer-reminder-label {
+    color: #4c765b;
+}
+
+.timer-reminder-content h2 {
+    margin: 0;
+    color: var(--plum);
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    line-height: 1.3;
+}
+
+.timer-reminder-content p {
+    margin: 6px 0 0;
+    color: #716b7d;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.timer-reminder-close {
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    background: #eee9f3;
+    color: #716b7d;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.timer-reminder-close:hover {
+    background: var(--plum);
+    color: white;
+}
+
+.timer-reminder-leaving {
+    animation: reminderLeave 0.3s ease forwards;
+}
+
+@keyframes reminderEnter {
+    from { opacity: 0; transform: translateY(-12px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes reminderLeave {
+    to { opacity: 0; transform: translateY(-8px) scale(0.98); }
+}
+
+@media (max-width: 480px) {
+    .timer-reminder {
+        top: 12px;
+        right: 12px;
+        grid-template-columns: 40px minmax(0, 1fr) 26px;
+        gap: 10px;
+        padding: 15px 12px;
+    }
+
+    .timer-reminder-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 13px;
+    }
+}
+
