@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusMate | Your Productivity Space</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <section class="auth-screen" id="auth-screen" aria-labelledby="auth-title">
+        <div class="auth-card">
+            <div class="brand auth-brand">
+                <div class="brand-icon">F</div>
+                <h2>FocusMate<span>.</span></h2>
+            </div>
+
+            <span class="auth-eyebrow">YOUR PRODUCTIVITY SPACE</span>
+            <h1 id="auth-title">Welcome back</h1>
+            <p class="auth-subtitle">Sign in to pick up where you left off.</p>
+
+            <div class="auth-tabs" role="tablist" aria-label="Account options">
+                <button type="button" class="auth-tab active" id="show-login" role="tab" aria-selected="true">Sign in</button>
+                <button type="button" class="auth-tab" id="show-signup" role="tab" aria-selected="false">Create account</button>
+            </div>
+
+            <form id="login-form" class="auth-form">
+                <label for="login-email">Email address</label>
+                <input id="login-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+
+                <label for="login-password">Password</label>
+                <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+
+                <button class="auth-submit" type="submit">Sign in</button>
+            </form>
+
+            <form id="signup-form" class="auth-form hidden">
+                <label for="signup-name">Your name</label>
+                <input id="signup-name" type="text" autocomplete="name" placeholder="Sam Student" required maxlength="60">
+
+                <label for="signup-email">Email address</label>
+                <input id="signup-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+
+                <label for="signup-password">Create a password</label>
+                <input id="signup-password" type="password" autocomplete="new-password" placeholder="At least 6 characters" minlength="6" required>
+
+                <button class="auth-submit" type="submit">Create my account</button>
+            </form>
+
+            <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
+            <p class="auth-demo-note">Frontend demo only: credentials are stored in this browser and are not secure.</p>
+        </div>
+    </section>
+
+    <div class="app-container hidden" id="app-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">F</div>
+                <h2>FocusMate<span>.</span></h2>
+            </div>
+
+            <p class="menu-label">WORKSPACE</p>
+
+            <nav class="navigation">
+                <button class="nav-link active" data-page="dashboard">
+                    <span>⌂</span> Dashboard
+                </button>
+                <button class="nav-link" data-page="tasks">
+                    <span>▤</span> My Tasks
+                </button>
+                <button class="nav-link" data-page="focus">
+                    <span>◷</span> Focus Room
+                </button>
+                <button class="nav-link" data-page="progress">
+                    <span>◈</span> My Progress
+                </button>
+                <button class="nav-link" data-page="motivation">
+                    <span>✧</span> Motivation
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-note">
+                    <span>✦ A little reminder</span>
+                    <p>You don't have to be perfect. Just keep showing up.</p>
+                </div>
+                <p class="version">FOCUSMATE · 2026</p>
+            </div>
+        </aside>
+
+        <!-- MAIN AREA -->
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p id="current-date"></p>
+                    <h1 id="page-heading">Your Dashboard</h1>
+                </div>
+
+                <div class="profile-actions">
+                    <span id="welcome-name" class="welcome-name"></span>
+                    <button type="button" class="sign-out-btn" id="sign-out-btn">Sign out</button>
+                    <div class="user-profile" id="user-initial">S</div>
+                </div>
+            </header>
+
+            <!-- DASHBOARD -->
+            <section class="page active" id="dashboard">
+                <div class="hero-banner">
+                    <div>
+                        <span class="hero-tag">YOUR DAILY RESET ✦</span>
+                        <h2>Make today<br>count.</h2>
+                        <p>Small progress is still progress.<br>
+                        Let's get things done, one task at a time.</p>
+                        <button class="hero-button" data-go="tasks">Explore my tasks →</button>
+                    </div>
+                    <div class="hero-decoration">✿</div>
+                </div>
+
+                <h2 class="section-title">Your overview</h2>
+
+                <div class="stats-grid">
+                    <div class="stat-card purple">
+                        <span>Total Tasks</span>
+                        <h2 id="total-tasks">0</h2>
+                        <p>Everything on your list</p>
+                    </div>
+                    <div class="stat-card pink">
+                        <span>Completed</span>
+                        <h2 id="completed-tasks">0</h2>
+                        <p>Look how far you've come!</p>
+                    </div>
+                    <div class="stat-card green">
+                        <span>Pending</span>
+                        <h2 id="pending-tasks">0</h2>
+                        <p>One step at a time</p>
+                    </div>
+                    <div class="stat-card gold">
+                        <span>Productivity</span>
+                        <h2 id="productivity">0%</h2>
+                        <p>Your completion rate</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-bottom">
+                    <div class="panel">
+                        <h3>Today's focus</h3>
+                        <p>Stay consistent. Your future self will thank you.</p>
+                        <div class="mini-progress">
+                            <div class="progress-track">
+                                <div id="dashboard-progress"></div>
+                            </div>
+                            <span id="dashboard-progress-text">0% completed</span>
+                        </div>
+                        <button class="text-button" data-go="progress">View progress →</button>
+                    </div>
+
+                    <div class="panel quote-panel">
+                        <span>DAILY THOUGHT</span>
+                        <h3 id="dashboard-quote">"You are capable of more than you think."</h3>
+                        <p>Keep believing in yourself.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TASKS -->
+            <section class="page" id="tasks">
+                <div class="page-intro">
+                    <span class="eyebrow">PLAN · ORGANISE · COMPLETE</span>
+                    <h2>Your tasks, your priorities.</h2>
+                    <p>Turn your plans into action. Every completed task matters.</p>
+                </div>
+
+                <div class="task-toolbar">
+                    <div>
+                        <h3>My task list</h3>
+                        <p>Manage your daily responsibilities.</p>
+                    </div>
+                    <button id="add-task-btn">+ Add a task</button>
+                </div>
+
+                <form id="task-form" class="task-form hidden">
+                    <input type="text" id="task-input" placeholder="What do you need to accomplish?" required>
+                    <select id="task-priority">
+                        <option value="Low">Low Priority</option>
+                        <option value="Medium" selected>Medium Priority</option>
+                        <option value="High">High Priority</option>
+                    </select>
+                    <input type="date" id="task-date" required>
+                    <button type="submit" id="save-task-btn">Save task</button>
+                    <button type="button" id="cancel-task-btn">Cancel</button>
+                </form>
+
+                <div class="task-summary">
+                    <div>All tasks <span id="all-count">0</span></div>
+                    <div>Completed <span id="done-count">0</span></div>
+                    <div>Remaining <span id="remaining-count">0</span></div>
+                </div>
+
+                <div id="task-list" class="task-list">
+                    <div class="empty-state">
+                        <span>✦</span>
+                        <h3>Your list is waiting!</h3>
+                        <p>Add your first task and make today count.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOCUS TIMER -->
+            <section class="page" id="focus">
+                <div class="page-intro">
+                    <span class="eyebrow">FOCUS · BREATHE · ACHIEVE</span>
+                    <h2>Enter your focus zone.</h2>
+                    <p>Put distractions aside. Give yourself time to do meaningful work.</p>
+                </div>
+
+                <div class="focus-card">
+                    <span class="focus-label">YOUR FOCUS SESSION</span>
+                    <div class="timer-mode">
+                        <button class="mode-btn active" data-minutes="25">Focus</button>
+                        <button class="mode-btn" data-minutes="5">Short Break</button>
+                        <button class="mode-btn" data-minutes="15">Long Break</button>
+                    </div>
+                    <div id="timer">25:00</div>
+                    <p id="timer-message">One thing at a time. You've got this.</p>
+                    <div class="timer-controls">
+                        <button id="start-timer">Start session</button>
+                        <button id="pause-timer">Pause</button>
+                        <button id="reset-timer">Reset</button>
+                    </div>
+                </div>
+
+                <div class="focus-tip">
+                    <span>✧</span>
+                    <div>
+                        <h3>A little focus tip</h3>
+                        <p>Keep your phone away, close unnecessary tabs, and decide what you want to finish before starting.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROGRESS -->
+            <section class="page" id="progress">
+                <div class="page-intro">
+                    <span class="eyebrow">YOUR JOURNEY SO FAR</span>
+                    <h2>Look at you, making progress!</h2>
+                    <p>Progress isn't about being perfect. It's about being consistent.</p>
+                </div>
+
+                <div class="progress-layout">
+                    <div class="progress-card">
+                        <h3>Overall completion</h3>
+                        <div class="progress-circle" id="progress-circle">
+                            <span id="progress-percentage">0%</span>
+                        </div>
+                        <p id="progress-message">Your journey starts here.</p>
+                    </div>
+
+                    <div class="progress-details">
+                        <div class="progress-detail purple">
+                            <span>Total tasks created</span>
+                            <h2 id="progress-total">0</h2>
+                        </div>
+                        <div class="progress-detail green">
+                            <span>Tasks completed</span>
+                            <h2 id="progress-completed">0</h2>
+                        </div>
+                        <div class="progress-detail pink">
+                            <span>Tasks remaining</span>
+                            <h2 id="progress-pending">0</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievement-panel">
+                    <span>✧</span>
+                    <div>
+                        <h3>Remember this</h3>
+                        <p>Every small task you finish is proof that you can keep promises to yourself.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MOTIVATION -->
+            <section class="page" id="motivation">
+                <div class="motivation-banner">
+                    <span>YOUR DAILY DOSE OF COURAGE</span>
+                    <h2>You've got<br>this.</h2>
+                    <p>Even the smallest step forward is worth celebrating.</p>
+                </div>
+
+                <div class="page-intro">
+                    <span class="eyebrow">A FEW WORDS FOR YOU</span>
+                    <h2>Read this when you need a push.</h2>
+                </div>
+
+                <div class="motivation-grid">
+                    <div class="motivation-card lavender">
+                        <span>01 · CONSISTENCY</span>
+                        <h3>Show up, even on the difficult days.</h3>
+                        <p>You don't need a perfect routine. You need a routine you can return to.</p>
+                    </div>
+                    <div class="motivation-card rose">
+                        <span>02 · SELF BELIEF</span>
+                        <h3>You are not behind in life.</h3>
+                        <p>Your journey has its own pace. Focus on your next step, not someone else's timeline.</p>
+                    </div>
+                    <div class="motivation-card sage">
+                        <span>03 · PROGRESS</span>
+                        <h3>Start before you feel ready.</h3>
+                        <p>Action creates momentum. You don't have to feel motivated to begin.</p>
+                    </div>
+                    <div class="motivation-card butter">
+                        <span>04 · DISCIPLINE</span>
+                        <h3>Keep the promises you make to yourself.</h3>
+                        <p>Build trust in yourself through small actions repeated every day.</p>
+                    </div>
+                </div>
+
+                <div class="daily-reminder">
+                    "You do not have to conquer everything today. Just do the next right thing."
+                </div>
+            </section>
+
+            <footer class="main-footer">
+                Made with intention. Built for your better self. ✦
+            </footer>
+        </main>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
