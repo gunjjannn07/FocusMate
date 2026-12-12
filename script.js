@@ -35,6 +35,7 @@
     let timerDeadline = null;
     let timerInterval = null;
     let timerMode = 'focus';
+    let timerAudioContext = null;
 
     function loadTasks() {
         try {
@@ -236,15 +237,68 @@
 
     function notifyTimerFinished() {
         const focusFinished = timerMode === 'focus';
-        const title = focusFinished ? 'FocusMate: Focus session complete' : 'FocusMate: Break is over';
+        const title = focusFinished ? 'FocusMate: Focus time is up' : 'FocusMate: Break time is up';
         const body = focusFinished
-            ? 'Great work! Your focus session is finished. Time for a break.'
-            : 'Your break is finished. When you are ready, start another focus session.';
+            ? 'Focus time is up! Nice work. Take a short break, then come back refreshed.'
+            : 'Break time is up. Take a breath and get back to work—you have got this!';
 
         timerMessage.textContent = body;
-        if ('Notification' in window && Notification.permission === 'granted') {
-            new Notification(title, { body, tag: 'focusmate-timer' });
+        let reminder = document.getElementById('timer-reminder');
+        if (!reminder) {
+            reminder = document.createElement('div');
+            reminder.id = 'timer-reminder';
+            reminder.setAttribute('role', 'alert');
+            Object.assign(reminder.style, {
+                position: 'fixed', top: '20px', right: '20px', zIndex: '9999',
+                maxWidth: 'min(380px, calc(100vw - 40px))', padding: '16px 20px',
+                borderRadius: '12px', background: '#29243d', color: '#ffffff',
+                boxShadow: '0 10px 30px rgba(42, 34, 64, 0.25)',
+                font: '600 14px/1.5 DM Sans, sans-serif'
+            });
+            document.body.append(reminder);
         }
+        reminder.textContent = `${title}. ${body}`;
+        window.clearTimeout(reminder.dismissTimer);
+        reminder.dismissTimer = window.setTimeout(() => reminder.remove(), 10000);
+
+        if ('Notification' in window && Notification.permission === 'granted') {
+            try {
+                new Notification(title, { body, tag: 'focusmate-timer' });
+            } catch (error) {
+                console.warn('FocusMate could not show a browser notification.', error);
+            }
+        }
+        playTimerChime();
+    }
+
+    function prepareTimerAudio() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        try {
+            if (!timerAudioContext) timerAudioContext = new AudioContextClass();
+            if (timerAudioContext.state === 'suspended') timerAudioContext.resume();
+        } catch (error) {
+            console.warn('FocusMate could not enable timer sound.', error);
+        }
+    }
+
+    function playTimerChime() {
+        if (!timerAudioContext || timerAudioContext.state !== 'running') return;
+        const startAt = timerAudioContext.currentTime;
+        [0, 0.4].forEach((offset, index) => {
+            const oscillator = timerAudioContext.createOscillator();
+            const volume = timerAudioContext.createGain();
+            const noteStart = startAt + offset;
+            oscillator.type = 'sine';
+            oscillator.frequency.value = [659, 880][index];
+            volume.gain.setValueAtTime(0.0001, noteStart);
+            volume.gain.exponentialRampToValueAtTime(0.055, noteStart + 0.05);
+            volume.gain.exponentialRampToValueAtTime(0.0001, noteStart + 0.38);
+            oscillator.connect(volume);
+            volume.connect(timerAudioContext.destination);
+            oscillator.start(noteStart);
+            oscillator.stop(noteStart + 0.4);
+        });
     }
 
     function tickTimer() {
@@ -260,6 +314,7 @@
     function startTimer() {
         if (timerInterval !== null) return;
         requestTimerNotifications();
+        prepareTimerAudio();
         if (timerRemaining === 0) timerRemaining = timerDuration;
         timerDeadline = Date.now() + timerRemaining * 1000;
         timerMessage.textContent = 'You are doing great. Keep going.';
