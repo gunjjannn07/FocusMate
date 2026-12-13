@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8065bd"/>
+      <stop offset="100%" stop-color="#d39ab8"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="8" y="8" width="176" height="176" rx="48" fill="url(#bg)"/>
+  <text
+    x="96"
+    y="130"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-size="112"
+    font-weight="700"
+    fill="white">F</text>
+  <circle cx="148" cy="47" r="10" fill="#fff2d8"/>
+</svg>
