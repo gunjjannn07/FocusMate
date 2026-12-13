@@ -288,11 +288,13 @@
         if ('Notification' in window && Notification.permission === 'granted') {
             try {
                 new Notification(`✦ ${title}`, {
-    body: body,
+    body,
     icon: "focusmate-icon.svg",
     badge: "focusmate-icon.svg",
-    tag: "focusmate-timer"
+    tag: `focusmate-timer-${Date.now()}`,
+    renotify: true
 });
+
             } catch (error) {
                 console.warn('FocusMate could not show a browser notification.', error);
             }
